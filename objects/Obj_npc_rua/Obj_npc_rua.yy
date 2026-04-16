@@ -1,0 +1,42 @@
+{
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "Obj_npc_rua",
+  "eventList": [
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,},
+  ],
+  "managed": true,
+  "overriddenProperties": [],
+  "parent": {
+    "name": "NPC",
+    "path": "folders/Objects/Diarcan/Textos/Dialogo/NPC.yy",
+  },
+  "parentObjectId": {
+    "name": "par_npc",
+    "path": "objects/par_npc/par_npc.yy",
+  },
+  "persistent": false,
+  "physicsAngularDamping": 0.1,
+  "physicsDensity": 0.5,
+  "physicsFriction": 0.2,
+  "physicsGroup": 1,
+  "physicsKinematic": false,
+  "physicsLinearDamping": 0.1,
+  "physicsObject": false,
+  "physicsRestitution": 0.1,
+  "physicsSensor": false,
+  "physicsShape": 1,
+  "physicsShapePoints": [],
+  "physicsStartAwake": true,
+  "properties": [],
+  "solid": false,
+  "spriteId": {
+    "name": "spr_personagem2_parado_baixo99",
+    "path": "sprites/spr_personagem2_parado_baixo99/spr_personagem2_parado_baixo99.yy",
+  },
+  "spriteMaskId": {
+    "name": "spr_personagem2_parado_baixo99",
+    "path": "sprites/spr_personagem2_parado_baixo99/spr_personagem2_parado_baixo99.yy",
+  },
+  "visible": true,
+}

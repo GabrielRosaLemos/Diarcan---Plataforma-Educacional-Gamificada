@@ -1,0 +1,19 @@
+# GameMaker
+*.yyz
+*.yyp
+*.resource_order
+
+# Cache
+__pycache__/
+*.log
+
+# Sistema
+desktop.ini
+Thumbs.db
+
+# Builds
+*.exe
+*.zip
+
+# Outros
+temp/

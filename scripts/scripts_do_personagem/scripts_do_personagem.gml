@@ -1,0 +1,200 @@
+// Os recursos de script mudaram para a v2.3.0; veja
+// https://help.yoyogames.com/hc/en-us/articles/360005277377 para obter mais informações
+function scr_personagem_colisao(){
+	if place_meeting(x + hveloc, y, oCollision){
+	while !place_meeting(x + sign(hveloc), y, oCollision){
+		x += sign(hveloc);
+	}
+	 
+	 hveloc = 0;
+	 
+}
+
+x += hveloc;
+
+
+if place_meeting(x, y + vveloc, oCollision){
+	while !place_meeting(x, y + sign(vveloc), oCollision){
+		y += sign(vveloc);
+	}
+	 
+	 vveloc = 0;
+	 
+	}
+
+
+    y += vveloc;
+}
+	
+function scr_personagem_andando(){
+    direita = keyboard_check(vk_right) or keyboard_check(ord("D"));
+    cima = keyboard_check(vk_up) or keyboard_check(ord("W"));
+	esquerda = keyboard_check(vk_left) or keyboard_check(ord("A"));
+	baixo = keyboard_check(vk_down) or keyboard_check(ord("S"));
+
+hveloc = (direita - esquerda);
+vveloc = (baixo - cima);
+
+
+
+
+veloc_dir = point_direction(x, y, x + hveloc, y + vveloc);
+
+	if hveloc != 0 or vveloc!= 0{
+		veloc = 2;
+	}else{
+		veloc = 0;
+	
+}
+
+hveloc = lengthdir_x(veloc, veloc_dir);
+vveloc = lengthdir_y(veloc, veloc_dir);
+
+scr_personagem_colisao();
+
+//Mudar as Sprites 
+dir = floor((point_direction(x, y, mouse_x, mouse_y) + 45)/90);
+
+	 if hveloc == 0 and vveloc == 0{
+		switch dir{
+	default:
+	     sprite_index = spr_personagem_parado_direita;
+	break;
+	case 1:
+		 sprite_index = spr_personagem_parado_cima;
+	break;
+	case 2:
+	  	 sprite_index = spr_personagem_parado_esquerda;
+	break;
+	case 3:
+	     sprite_index = spr_personagem_parado_baixo;
+	break;
+   }
+}else{
+	     switch dir{
+	default:
+	     sprite_index = spr_personagem_correndo_direita;
+	break;
+	case 1:
+		 sprite_index = spr_personagem_correndo_cima;
+	break;
+	case 2:
+	  	 sprite_index = spr_personagem_correndo_esquerda;
+	break;
+	case 3:
+	     sprite_index = spr_personagem_correndo_baixo;
+	break;
+     }
+  }
+  
+  #region Dash
+  if estamina >= 10{
+	  if mouse_check_button_pressed(mb_right){
+		  estamina -= 10;
+		 alarm[1] = 180;
+	  
+		 alarm[0] = 14;
+		 dash_dir = point_direction(x, y, mouse_x, mouse_y);
+		 estado = scr_personagem_dash;
+      }
+   }
+   #endregion
+  
+  if mouse_check_button_pressed(mb_left){
+	  image_index = 0;
+	  
+	   switch dir{
+	default:
+	     sprite_index = spr_personagem_atacando_direita;
+	break;
+	case 1:
+		 sprite_index = spr_personagem_atacando_cima;
+	break;
+	case 2:
+	  	 sprite_index = spr_personagem_atacando_esquerda;
+	break;
+	case 3:
+	     sprite_index = spr_personagem_atacando_baixo;
+	break;
+     }
+	 
+	 estado = scr_personagem_atacando;
+  }
+}
+  
+function scr_personagem_dash(){
+		tomardano = false;
+		
+		hveloc = lengthdir_x(dash_veloc, dash_dir);
+		vveloc = lengthdir_y(dash_veloc, dash_dir);
+		
+	scr_personagem_colisao();
+	
+     var _inst = instance_create_layer(x, y, "Instances", obj_dash);
+	 _inst.sprite_index = sprite_index;
+}
+
+function scr_personagem_atacando(){
+	if image_index >= 1{
+	if atacar == false{
+	 switch dir{
+		default:
+		    instance_create_layer(x + 10, y, "Instances", obj_personagem_hitbox);
+		 break;
+		 case 1:
+			instance_create_layer(x, y - 10, "Instances", obj_personagem_hitbox);
+		 break;
+		 case 2:
+	  		 instance_create_layer(x - 10, y, "Instances", obj_personagem_hitbox);
+		 break;
+		 case 3:
+			 instance_create_layer(x, y + 10, "Instances", obj_personagem_hitbox);
+		 break;
+     }
+	 atacar = true;
+       	}
+	}
+	
+	if fim_da_animacao(){
+	 estado = scr_personagem_andando;	
+	 atacar = false;
+	}
+}
+
+function scr_personagem_hit(){
+	if alarm[2] > 0{
+hveloc = lengthdir_x(3, empurrar_dir);
+vveloc = lengthdir_y(3, empurrar_dir);
+
+scr_personagem_colisao();
+}else{
+	estado = scr_personagem_andando;
+}
+}
+
+/// @desc	Getting attacked
+/// @arg	attacker
+function getAttacked() {
+
+	// Args
+	var _attacker = argument[0];
+
+	// HP
+	vida--;
+
+	// Knockback
+	var _dir = point_direction(_attacker.x, _attacker.y, x, y);
+			
+	boostX = lengthdir_x(knockbackSpeed, _dir);
+	boostY = lengthdir_y(knockbackSpeed, _dir);
+
+	// Juice
+	Juice_ApplyScaling(0.5, 1.5, 1, 1);
+
+	if (_attacker == oPlayer)
+		Juice_ApplyFlash(c_white, 1);
+	else
+		Juice_ApplyFlash(c_red, 1);
+
+
+}
