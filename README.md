@@ -83,3 +83,12 @@ Projeto desenvolvido como estudo e iniciativa de produto.
 ## 📌 Observação
 
 Este projeto representa não apenas desenvolvimento técnico, mas também a criação de um conceito de produto educacional baseado em gamificação.
+
+## ▶️ Como executar
+
+1. Abrir o projeto no GameMaker Studio
+2. Carregar o arquivo principal (.yyp)
+3. Executar o projeto
+
+Requisitos:
+- GameMaker Studio 2 ou superior
